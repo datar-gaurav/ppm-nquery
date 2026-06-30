@@ -1,0 +1,136 @@
+[
+  {
+    "idea_id": "IDEA-1001",
+    "name": "Customer Self-Service Portal",
+    "status": "Approved",
+    "business_unit": "Customer Experience",
+    "owner": "Priya Nair",
+    "annual_approved_budget": 1200000,
+    "quarterly_estimates": { "Q1": 250000, "Q2": 400000, "Q3": 450000, "Q4": 300000 },
+    "health": "Red",
+    "issues": [
+      { "id": "ISS-01", "description": "Vendor onboarding delayed", "severity": "High", "status": "Open" },
+      { "id": "ISS-02", "description": "Integration test environment unstable", "severity": "Medium", "status": "Open" }
+    ],
+    "risks": [
+      { "id": "RSK-01", "description": "Scope creep on integration", "probability": "Medium", "impact": "High", "status": "Open" }
+    ],
+    "created_date": "2026-01-15",
+    "last_updated": "2026-06-20"
+  },
+  {
+    "idea_id": "IDEA-1002",
+    "name": "Supply Chain Analytics Hub",
+    "status": "Approved",
+    "business_unit": "Supply Chain",
+    "owner": "Raj Mehta",
+    "annual_approved_budget": 2400000,
+    "quarterly_estimates": { "Q1": 500000, "Q2": 550000, "Q3": 600000, "Q4": 550000 },
+    "health": "Green",
+    "issues": [],
+    "risks": [
+      { "id": "RSK-02", "description": "Data quality from legacy ERP", "probability": "Low", "impact": "Medium", "status": "Open" }
+    ],
+    "created_date": "2026-01-20",
+    "last_updated": "2026-05-30"
+  },
+  {
+    "idea_id": "IDEA-1003",
+    "name": "Finance Close Automation",
+    "status": "Approved",
+    "business_unit": "Finance",
+    "owner": "Anita Desai",
+    "annual_approved_budget": 800000,
+    "quarterly_estimates": { "Q1": 180000, "Q2": 200000, "Q3": 210000, "Q4": 190000 },
+    "health": "Green",
+    "issues": [],
+    "risks": [],
+    "created_date": "2026-02-01",
+    "last_updated": "2026-06-10"
+  },
+  {
+    "idea_id": "IDEA-1004",
+    "name": "Field Service Mobile App",
+    "status": "Approved",
+    "business_unit": "Operations",
+    "owner": "Carlos Mendes",
+    "annual_approved_budget": 600000,
+    "quarterly_estimates": { "Q1": 180000, "Q2": 200000, "Q3": 220000, "Q4": 150000 },
+    "health": "Red",
+    "issues": [
+      { "id": "ISS-03", "description": "iOS provisioning blocked by security review", "severity": "High", "status": "Open" }
+    ],
+    "risks": [
+      { "id": "RSK-03", "description": "Offline sync data loss", "probability": "Medium", "impact": "High", "status": "Open" },
+      { "id": "RSK-04", "description": "App store approval delays", "probability": "Medium", "impact": "Medium", "status": "Open" }
+    ],
+    "created_date": "2026-02-10",
+    "last_updated": "2026-06-18"
+  },
+  {
+    "idea_id": "IDEA-1005",
+    "name": "HR Onboarding Workflow",
+    "status": "Submitted",
+    "business_unit": "Finance",
+    "owner": "Anita Desai",
+    "annual_approved_budget": 350000,
+    "quarterly_estimates": { "Q1": 80000, "Q2": 90000, "Q3": 90000, "Q4": 80000 },
+    "health": "Amber",
+    "issues": [
+      { "id": "ISS-04", "description": "Awaiting budget committee sign-off", "severity": "Low", "status": "Open" }
+    ],
+    "risks": [],
+    "created_date": "2026-03-05",
+    "last_updated": "2026-06-01"
+  },
+  {
+    "idea_id": "IDEA-1006",
+    "name": "Marketing Personalization Engine",
+    "status": "On Hold",
+    "business_unit": "Customer Experience",
+    "owner": "Priya Nair",
+    "annual_approved_budget": 1500000,
+    "quarterly_estimates": { "Q1": 300000, "Q2": 350000, "Q3": 350000, "Q4": 300000 },
+    "health": "Amber",
+    "issues": [
+      { "id": "ISS-05", "description": "Data privacy review pending", "severity": "Medium", "status": "Open" }
+    ],
+    "risks": [
+      { "id": "RSK-05", "description": "Consent management compliance (GDPR)", "probability": "High", "impact": "High", "status": "Open" }
+    ],
+    "created_date": "2026-02-25",
+    "last_updated": "2026-05-15"
+  },
+  {
+    "idea_id": "IDEA-1007",
+    "name": "Warehouse Robotics Pilot",
+    "status": "Draft",
+    "business_unit": "Supply Chain",
+    "owner": "Raj Mehta",
+    "annual_approved_budget": 3000000,
+    "quarterly_estimates": { "Q1": 700000, "Q2": 800000, "Q3": 800000, "Q4": 700000 },
+    "health": "Green",
+    "issues": [],
+    "risks": [
+      { "id": "RSK-06", "description": "Hardware vendor lock-in", "probability": "Low", "impact": "High", "status": "Open" }
+    ],
+    "created_date": "2026-04-01",
+    "last_updated": "2026-06-05"
+  },
+  {
+    "idea_id": "IDEA-1008",
+    "name": "Legacy ERP Decommission",
+    "status": "Rejected",
+    "business_unit": "Finance",
+    "owner": "Anita Desai",
+    "annual_approved_budget": 150000,
+    "quarterly_estimates": { "Q1": 40000, "Q2": 40000, "Q3": 40000, "Q4": 30000 },
+    "health": "Amber",
+    "issues": [],
+    "risks": [
+      { "id": "RSK-07", "description": "Business continuity during cutover", "probability": "Medium", "impact": "High", "status": "Closed" }
+    ],
+    "created_date": "2026-01-10",
+    "last_updated": "2026-04-20"
+  }
+]

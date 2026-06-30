@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPM Demand Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">
+          <span class="logo">◆</span>
+          <div>
+            <h1>Demand Management Assistant</h1>
+            <p>Ask about ideas, budgets, health, risks, and change history — in plain English.</p>
+          </div>
+        </div>
+      </header>
+
+      <main id="messages" class="messages"></main>
+
+      <div class="suggestions" id="suggestions">
+        <button data-q="Which ideas are over budget?">Which ideas are over budget?</button>
+        <button data-q="Which ideas have Red health?">Red health ideas</button>
+        <button data-q="How has the budget for IDEA-1001 changed over time?">Budget history of IDEA-1001</button>
+        <button data-q="What's the total approved budget across all active ideas?">Total active budget</button>
+      </div>
+
+      <form id="composer" class="composer">
+        <input
+          id="input"
+          type="text"
+          autocomplete="off"
+          placeholder="e.g. List approved ideas in the Finance business unit"
+        />
+        <button type="submit" id="send">Send</button>
+      </form>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

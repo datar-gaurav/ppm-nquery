@@ -1,0 +1,122 @@
+[
+  {
+    "audit_id": "AUD-5001",
+    "idea_id": "IDEA-1001",
+    "field": "status",
+    "old_value": "Submitted",
+    "new_value": "Approved",
+    "changed_by": "Governance Board",
+    "changed_date": "2026-02-01T09:00:00Z",
+    "comment": "Approved in Q1 portfolio review"
+  },
+  {
+    "audit_id": "AUD-5002",
+    "idea_id": "IDEA-1001",
+    "field": "annual_approved_budget",
+    "old_value": 900000,
+    "new_value": 1000000,
+    "changed_by": "Priya Nair",
+    "changed_date": "2026-02-15T11:20:00Z",
+    "comment": "Added contingency for integration work"
+  },
+  {
+    "audit_id": "AUD-5003",
+    "idea_id": "IDEA-1001",
+    "field": "quarterly_estimates.Q3",
+    "old_value": 350000,
+    "new_value": 450000,
+    "changed_by": "Raj Mehta",
+    "changed_date": "2026-05-02T14:30:00Z",
+    "comment": "Re-estimated after design review"
+  },
+  {
+    "audit_id": "AUD-5004",
+    "idea_id": "IDEA-1001",
+    "field": "annual_approved_budget",
+    "old_value": 1000000,
+    "new_value": 1200000,
+    "changed_by": "Governance Board",
+    "changed_date": "2026-05-10T10:00:00Z",
+    "comment": "Budget uplift approved to cover vendor overruns"
+  },
+  {
+    "audit_id": "AUD-5005",
+    "idea_id": "IDEA-1001",
+    "field": "health",
+    "old_value": "Amber",
+    "new_value": "Red",
+    "changed_by": "Priya Nair",
+    "changed_date": "2026-06-20T10:12:00Z",
+    "comment": "Vendor delay escalated"
+  },
+  {
+    "audit_id": "AUD-5101",
+    "idea_id": "IDEA-1004",
+    "field": "status",
+    "old_value": "Submitted",
+    "new_value": "Approved",
+    "changed_by": "Governance Board",
+    "changed_date": "2026-03-01T09:30:00Z",
+    "comment": "Approved with conditions"
+  },
+  {
+    "audit_id": "AUD-5102",
+    "idea_id": "IDEA-1004",
+    "field": "quarterly_estimates.Q3",
+    "old_value": 180000,
+    "new_value": 220000,
+    "changed_by": "Carlos Mendes",
+    "changed_date": "2026-04-18T13:00:00Z",
+    "comment": "Added offline-sync engineering effort"
+  },
+  {
+    "audit_id": "AUD-5103",
+    "idea_id": "IDEA-1004",
+    "field": "annual_approved_budget",
+    "old_value": 550000,
+    "new_value": 600000,
+    "changed_by": "Carlos Mendes",
+    "changed_date": "2026-05-05T15:45:00Z",
+    "comment": "Scope increase for security review remediation"
+  },
+  {
+    "audit_id": "AUD-5104",
+    "idea_id": "IDEA-1004",
+    "field": "health",
+    "old_value": "Green",
+    "new_value": "Red",
+    "changed_by": "Carlos Mendes",
+    "changed_date": "2026-06-18T16:20:00Z",
+    "comment": "iOS provisioning blocked by security review"
+  },
+  {
+    "audit_id": "AUD-5201",
+    "idea_id": "IDEA-1002",
+    "field": "status",
+    "old_value": "Submitted",
+    "new_value": "Approved",
+    "changed_by": "Governance Board",
+    "changed_date": "2026-02-05T09:15:00Z",
+    "comment": "Approved in Q1 portfolio review"
+  },
+  {
+    "audit_id": "AUD-5202",
+    "idea_id": "IDEA-1002",
+    "field": "quarterly_estimates.Q3",
+    "old_value": 500000,
+    "new_value": 600000,
+    "changed_by": "Raj Mehta",
+    "changed_date": "2026-04-22T10:40:00Z",
+    "comment": "Expanded analytics scope to cover logistics"
+  },
+  {
+    "audit_id": "AUD-5203",
+    "idea_id": "IDEA-1002",
+    "field": "health",
+    "old_value": "Amber",
+    "new_value": "Green",
+    "changed_by": "Raj Mehta",
+    "changed_date": "2026-05-30T12:00:00Z",
+    "comment": "Data quality issues resolved"
+  }
+]
