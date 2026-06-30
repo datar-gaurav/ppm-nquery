@@ -13,10 +13,21 @@ from .base import PPMAdapter
 
 
 class MockAdapter(PPMAdapter):
-    def __init__(self, base_url: str, api_key: Optional[str] = None, timeout: float = 10.0):
+    def __init__(
+        self,
+        base_url: str,
+        api_key: Optional[str] = None,
+        timeout: float = 10.0,
+        client: Optional[httpx.Client] = None,
+    ):
         self._base = base_url.rstrip("/")
-        headers = {"X-API-Key": api_key} if api_key else {}
-        self._client = httpx.Client(base_url=self._base, headers=headers, timeout=timeout)
+        # An explicit client (e.g. an in-process ASGI transport) is used as-is;
+        # otherwise build a real HTTP client against base_url.
+        if client is not None:
+            self._client = client
+        else:
+            headers = {"X-API-Key": api_key} if api_key else {}
+            self._client = httpx.Client(base_url=self._base, headers=headers, timeout=timeout)
 
     @staticmethod
     def _clean(params: Dict[str, Any]) -> Dict[str, Any]:
