@@ -83,10 +83,10 @@ function renderChart(render, kind) {
       data: { labels: render.labels, datasets },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: "#9aa3bd" } } },
+        plugins: { legend: { labels: { color: "#5a6478" } } },
         scales: {
-          x: { ticks: { color: "#9aa3bd" }, grid: { color: "#2a3150" } },
-          y: { ticks: { color: "#9aa3bd" }, grid: { color: "#2a3150" } },
+          x: { ticks: { color: "#5a6478" }, grid: { color: "#d6dbe8" } },
+          y: { ticks: { color: "#5a6478" }, grid: { color: "#d6dbe8" } },
         },
       },
     });
