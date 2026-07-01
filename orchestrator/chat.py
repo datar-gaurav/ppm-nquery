@@ -47,6 +47,12 @@ class Orchestrator:
         self._history: Dict[str, List[Dict[str, Any]]] = {}
         self._roster: Optional[str] = None
 
+    def set_adapter(self, adapter: PPMAdapter) -> None:
+        """Swap the active backend (e.g. mock <-> planview). Drops the cached
+        roster so it's rebuilt from the new backend on next use."""
+        self._adapter = adapter
+        self._roster = None
+
     # -- system prompt / roster -------------------------------------------------
     def _system_prompt(self) -> str:
         if self._roster is None:
