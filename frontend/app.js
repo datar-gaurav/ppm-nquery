@@ -3,6 +3,7 @@ const messagesEl = document.getElementById("messages");
 const form = document.getElementById("composer");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
+const adapterSelect = document.getElementById("adapter-select");
 
 let conversationId = null;
 
@@ -149,3 +150,48 @@ document.getElementById("suggestions").addEventListener("click", (e) => {
   const q = e.target.getAttribute("data-q");
   if (q) send(q);
 });
+
+async function loadAdapters() {
+  try {
+    const resp = await fetch("/api/adapters");
+    if (!resp.ok) return;
+    const data = await resp.json();
+    adapterSelect.innerHTML = "";
+    data.available.forEach((name) => {
+      const opt = el("option", null, name);
+      opt.value = name;
+      adapterSelect.appendChild(opt);
+    });
+    adapterSelect.value = data.active;
+  } catch (e) {
+    // Data-source switching is a non-essential UI affordance; fail silently.
+  }
+}
+
+adapterSelect.addEventListener("change", async () => {
+  const name = adapterSelect.value;
+  adapterSelect.disabled = true;
+  try {
+    const resp = await fetch("/api/adapters", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.detail || `HTTP ${resp.status}`);
+    }
+    // A new backend can have a different idea roster/schema, so don't mix its
+    // tool results into a conversation started against the old one.
+    conversationId = null;
+    messagesEl.innerHTML = "";
+    addMessage("bot", `Switched data source to "${name}". Starting a new conversation.`);
+  } catch (e) {
+    addMessage("bot", `⚠️ Could not switch data source: ${e.message}`);
+    await loadAdapters();
+  } finally {
+    adapterSelect.disabled = false;
+  }
+});
+
+loadAdapters();
