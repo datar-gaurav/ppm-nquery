@@ -5,12 +5,18 @@ cd "$(dirname "$0")"
 
 mkdir -p .run
 
+if [ -x .venv/bin/uvicorn ]; then
+  UVICORN=.venv/bin/uvicorn
+else
+  UVICORN=uvicorn
+fi
+
 echo "Starting demo APIs on :8001 ..."
-uvicorn demo_apis.main:app --port 8001 --host 0.0.0.0 > .run/demo_apis.log 2>&1 &
+"$UVICORN" demo_apis.main:app --port 8001 --host 0.0.0.0 > .run/demo_apis.log 2>&1 &
 echo $! > .run/demo_apis.pid
 
 echo "Starting orchestrator + UI on :8000 ..."
-uvicorn orchestrator.main:app --port 8000 --host 0.0.0.0 > .run/orchestrator.log 2>&1 &
+"$UVICORN" orchestrator.main:app --port 8000 --host 0.0.0.0 > .run/orchestrator.log 2>&1 &
 echo $! > .run/orchestrator.pid
 
 sleep 1
