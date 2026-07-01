@@ -16,6 +16,9 @@ services:
       - LLM_PROVIDER=${LLM_PROVIDER:-anthropic}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # For LLM_PROVIDER=ollama, point this at the host's Ollama server, e.g.
+      # http://host.docker.internal:11434 (Ollama itself runs outside this compose file).
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://localhost:11434}
       - LLM_MODEL=${LLM_MODEL:-}
       - DEMO_API_BASE=http://demo_apis:8001
       - DEMO_API_KEY=${DEMO_API_KEY:-}

@@ -28,9 +28,11 @@ The **adapter** is the key abstraction: the orchestrator never calls a PPM tool
 directly. Swap `MockAdapter` for a `ClarityAdapter`/`PlanviewAdapter` and the
 chatbot points at a real backend with no orchestrator change.
 
-The **LLM is provider-configurable** (`LLM_PROVIDER=anthropic|openai`); the
-orchestrator runs a provider-neutral tool-calling loop. Default: Anthropic
-Claude (`claude-opus-4-8`).
+The **LLM is provider-configurable** (`LLM_PROVIDER=anthropic|openai|ollama`);
+the orchestrator runs a provider-neutral tool-calling loop. Default: Anthropic
+Claude (`claude-opus-4-8`). Use `ollama` to run fully local/offline against a
+tool-calling-capable model (e.g. `llama3.1`) served by `ollama serve` — no API
+key required.
 
 The **render block is built deterministically** from the API data (not by the
 LLM), so every value in a table/chart traces back to an API response — nothing
@@ -44,7 +46,7 @@ demo_apis/        FastAPI service — Demand (Idea) Details + Audit History APIs
   data/           ideas.json, audit.json  (seed data, 8 ideas + audit history)
   store.py        in-memory store, filters, computed fields
 orchestrator/     FastAPI service — /api/chat + serves the UI
-  llm/            base.py (neutral interface), anthropic_client.py, openai_client.py, factory.py
+  llm/            base.py (neutral interface), anthropic_client.py, openai_client.py, ollama_client.py, factory.py
   adapters/       base.py (PPMAdapter), mock.py (calls demo APIs over HTTP)
   tools.py        tool/function contract (maps 1:1 to adapter methods)
   chat.py         orchestration loop, conversation context, name→ID roster
@@ -119,10 +121,15 @@ changes to IDEA-1001.* · *When was IDEA-1001 approved?*
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | `anthropic` | `anthropic` or `openai` |
+| `LLM_PROVIDER` | `anthropic` | `anthropic`, `openai`, or `ollama` |
 | `ANTHROPIC_API_KEY` | — | required for the default provider |
 | `OPENAI_API_KEY` | — | required when `LLM_PROVIDER=openai` |
-| `LLM_MODEL` | `claude-opus-4-8` / `gpt-4o` | override the model |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server address, used when `LLM_PROVIDER=ollama` |
+| `LLM_MODEL` | `claude-opus-4-8` / `gpt-4o` / `llama3.1` | override the model |
 | `DEMO_API_BASE` | `http://localhost:8001` | where the adapter reaches the demo APIs |
 | `DEMO_API_KEY` | — | if set, demo APIs require an `X-API-Key` header |
 | `MAX_TOOL_ROUNDS` | `4` | cap on tool-calling rounds per chat turn |
+
+> Note: not all Ollama models support native tool calling. Use a model that
+> does (e.g. `llama3.1`, `qwen2.5`, `mistral-nemo`) — otherwise the chatbot
+> can't invoke the Demand Management tools.

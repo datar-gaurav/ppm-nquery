@@ -20,13 +20,16 @@ def _env(name: str, default: str | None = None) -> str | None:
 
 @dataclass
 class Settings:
-    # LLM provider: "anthropic" (default) or "openai".
+    # LLM provider: "anthropic" (default), "openai", or "ollama".
     llm_provider: str = (_env("LLM_PROVIDER", "anthropic") or "anthropic").lower()
     anthropic_api_key: str | None = _env("ANTHROPIC_API_KEY")
     openai_api_key: str | None = _env("OPENAI_API_KEY")
     # Default models per provider (override with LLM_MODEL).
     anthropic_model: str = _env("LLM_MODEL", "claude-opus-4-8")
     openai_model: str = _env("LLM_MODEL", "gpt-4o")
+    ollama_model: str = _env("LLM_MODEL", "llama3.1")
+    # Local Ollama server (only used when LLM_PROVIDER=ollama).
+    ollama_base_url: str = _env("OLLAMA_BASE_URL", "http://localhost:11434")
     # Where the orchestrator reaches the demo APIs (the adapter target).
     demo_api_base: str = _env("DEMO_API_BASE", "http://localhost:8001")
     demo_api_key: str | None = _env("DEMO_API_KEY")
